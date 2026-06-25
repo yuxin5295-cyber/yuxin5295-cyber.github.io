@@ -1,780 +1,670 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emily - 前端工程师</title>
-    <style>
-        /* ===== Reset & Base ===== */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xin Yu / 于鑫 — Brand Strategy & Social Media</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['-apple-system','BlinkMacSystemFont','"Segoe UI"','"PingFang SC"','"Microsoft YaHei"', 'sans-serif'],
+        serif: ['"Georgia"','"Times New Roman"','"Noto Serif SC"','serif'],
+      },
+      colors: {
+        rosewine: { 50:'#FDF2F2',100:'#FCE8EC',200:'#F5D0D8',300:'#E8A0B8',400:'#D4899E',500:'#A65A6E',600:'#8B4055',700:'#6B2D40',800:'#3B1C2A',900:'#2A1018' },
+        macaron: {
+          pink:   { light:'#FDE8ED',DEFAULT:'#F4A7B9',dark:'#E0889E' },
+          mint:   { light:'#E8F8F2',DEFAULT:'#A8E6CF',dark:'#7ECBA1' },
+          lavender:{ light:'#F0EBF8',DEFAULT:'#C3B1E1',dark:'#A894D8' },
+          peach:  { light:'#FFF1E8',DEFAULT:'#FFD1B8',dark:'#F0B898' },
+          blue:   { light:'#E8F4FA',DEFAULT:'#A8D8EA',dark:'#7EB8D0' },
+          yellow: { light:'#FFFDE8',DEFAULT:'#F5D998',dark:'#E0C070' },
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+  /* ===== Kraft Paper Texture Overlay ===== */
+  body {
+    background: linear-gradient(180deg, #FDF2F2 0%, #FFF5EB 100%);
+    position: relative;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      /* kraft paper fiber grain */
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(180,140,120,0.025) 2px, rgba(180,140,120,0.025) 4px),
+      repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(180,140,120,0.018) 3px, rgba(180,140,120,0.018) 6px),
+      radial-gradient(ellipse at 30% 40%, rgba(200,160,140,0.08) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 70%, rgba(180,140,120,0.06) 0%, transparent 50%);
+  }
 
-        :root {
-            --bg: #0a0e14;
-            --surface: #131820;
-            --surface-2: #1a202c;
-            --border: #252e3b;
-            --text: #c8d6e5;
-            --text-dim: #6b7d95;
-            --accent: #00d4aa;
-            --accent-2: #4a9eff;
-            --accent-glow: rgba(0, 212, 170, 0.15);
-            --accent-2-glow: rgba(74, 158, 255, 0.12);
-            --radius: 12px;
-            --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
-            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-        }
+  /* ===== Radial Glow ===== */
+  .bg-glow {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 45%, rgba(252,228,236,0.45) 0%, transparent 70%);
+  }
 
-        html { scroll-behavior: smooth; }
+  /* ===== Floral Pattern Overlay ===== */
+  .floral-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='%23d4a0b0'%3E%3Ccircle cx='50' cy='50' r='5'/%3E%3Ccircle cx='54' cy='46' r='4'/%3E%3Ccircle cx='46' cy='46' r='4'/%3E%3Ccircle cx='54' cy='54' r='4'/%3E%3Ccircle cx='46' cy='54' r='4'/%3E%3Ccircle cx='50' cy='42' r='4'/%3E%3C/g%3E%3Cg fill='%23a8d8c8'%3E%3Ccircle cx='0' cy='0' r='3.5'/%3E%3Ccircle cx='4' cy='-3' r='2.5'/%3E%3Ccircle cx='-4' cy='-3' r='2.5'/%3E%3Ccircle cx='3' cy='4' r='2.5'/%3E%3Ccircle cx='-3' cy='4' r='2.5'/%3E%3C/g%3E%3Cg fill='%23c3b1e1'%3E%3Ccircle cx='50' cy='0' r='3.5'/%3E%3Ccircle cx='54' cy='-4' r='3'/%3E%3Ccircle cx='46' cy='-4' r='3'/%3E%3Ccircle cx='54' cy='4' r='3'/%3E%3Ccircle cx='46' cy='4' r='3'/%3E%3C/g%3E%3Cg fill='%23ffd1b8'%3E%3Ccircle cx='0' cy='50' r='4'/%3E%3Ccircle cx='4' cy='46' r='3'/%3E%3Ccircle cx='-4' cy='46' r='3'/%3E%3Ccircle cx='4' cy='54' r='3'/%3E%3Ccircle cx='-4' cy='54' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
 
-        body {
-            font-family: var(--font-sans);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+  /* ===== Decorative Giant Geometry (opacity 0.03) ===== */
+  .bg-deco-geo {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .bg-deco-geo .geo {
+    position: absolute; font-family: 'Georgia','Times New Roman',serif;
+    color: #E8A0B8; opacity: 0.025; font-weight: 900; user-select: none; line-height: 1;
+  }
+  .bg-deco-geo .g1 { font-size: 40vw; top: -6%; left: -4%; }
+  .bg-deco-geo .g2 { font-size: 24vw; bottom: -8%; right: -3%; }
+  .bg-deco-geo .g3 {
+    width: 45vw; height: 45vw; border-radius: 50%;
+    border: 2.5vw solid #E8A0B8; top: 55%; left: 50%;
+    transform: translate(-50%,-50%); background: transparent; opacity: 0.012;
+  }
+  /* Floral vine deco */
+  .vine-left, .vine-right {
+    position: fixed; z-index: 0; pointer-events: none; opacity: 0.05;
+    width: 150px; height: 100vh; background-repeat: repeat-y; background-size: 140px 260px;
+  }
+  .vine-left  { left: 0;  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='260' viewBox='0 0 140 260'%3E%3Cg fill='none' stroke='%23d4a0b0' stroke-width='1.2'%3E%3Cpath d='M70,0 Q50,30 70,55 Q90,80 70,110 Q50,140 70,170 Q90,200 70,230 Q50,260 70,260'/%3E%3C/g%3E%3Cg fill='%23f4a7b9'%3E%3Ccircle cx='70' cy='28' r='7'/%3E%3Ccircle cx='65' cy='23' r='4'/%3E%3Ccircle cx='75' cy='23' r='4'/%3E%3Ccircle cx='65' cy='33' r='4'/%3E%3Ccircle cx='75' cy='33' r='4'/%3E%3C/g%3E%3Cg fill='%23c3b1e1'%3E%3Ccircle cx='65' cy='105' r='6.5'/%3E%3Ccircle cx='60' cy='100' r='4'/%3E%3Ccircle cx='70' cy='100' r='4'/%3E%3Ccircle cx='60' cy='110' r='4'/%3E%3Ccircle cx='70' cy='110' r='4'/%3E%3C/g%3E%3Cg fill='%23a8d8c8'%3E%3Ccircle cx='75' cy='180' r='7'/%3E%3Ccircle cx='70' cy='175' r='4.5'/%3E%3Ccircle cx='80' cy='175' r='4.5'/%3E%3Ccircle cx='70' cy='185' r='4.5'/%3E%3Ccircle cx='80' cy='185' r='4.5'/%3E%3C/g%3E%3C/svg%3E"); }
+  .vine-right { right: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='260' viewBox='0 0 140 260'%3E%3Cg fill='none' stroke='%23a8d8c8' stroke-width='1.2'%3E%3Cpath d='M70,0 Q90,30 70,55 Q50,80 70,110 Q90,140 70,170 Q50,200 70,230 Q90,260 70,260'/%3E%3C/g%3E%3Cg fill='%23a8d8ea'%3E%3Ccircle cx='70' cy='45' r='6'/%3E%3Ccircle cx='65' cy='40' r='4'/%3E%3Ccircle cx='75' cy='40' r='4'/%3E%3Ccircle cx='65' cy='50' r='4'/%3E%3Ccircle cx='75' cy='50' r='4'/%3E%3C/g%3E%3Cg fill='%23ffd1b8'%3E%3Ccircle cx='68' cy='130' r='7'/%3E%3Ccircle cx='63' cy='125' r='4.5'/%3E%3Ccircle cx='73' cy='125' r='4.5'/%3E%3Ccircle cx='63' cy='135' r='4.5'/%3E%3Ccircle cx='73' cy='135' r='4.5'/%3E%3C/g%3E%3Cg fill='%23f4a7b9'%3E%3Ccircle cx='68' cy='210' r='6.5'/%3E%3Ccircle cx='63' cy='205' r='4'/%3E%3Ccircle cx='73' cy='205' r='4'/%3E%3Ccircle cx='63' cy='215' r='4'/%3E%3Ccircle cx='73' cy='215' r='4'/%3E%3C/g%3E%3C/svg%3E"); }
 
-        /* ===== Background Grid ===== */
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background-image:
-                linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
-            background-size: 60px 60px;
-            mask-image: radial-gradient(ellipse 60% 60% at 50% 30%, black 20%, transparent 70%);
-        }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(#F4A7B9, #A8E6CF); border-radius: 3px; }
+  ::selection { background: #F4A7B9; color: #fff; }
 
-        /* ===== Container ===== */
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+  /* ===== Animations ===== */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes floatUpDown { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes fallPetal {
+    0%   { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0; }
+    8%   { opacity: 0.45; }
+    85%  { opacity: 0.12; }
+    100% { transform: translateY(105vh) rotate(540deg) translateX(50px); opacity: 0; }
+  }
+  @keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  .animate-fade { animation: fadeUp 0.7s ease both; }
+  .animate-float { animation: floatUpDown 3s ease-in-out infinite; }
+  .animate-petal { animation: fallPetal linear infinite; }
+  .animate-gradient { background-size: 200% 200%; animation: gradientShift 4s ease infinite; }
+  .stagger-1 { animation-delay: 0.1s; } .stagger-2 { animation-delay: 0.2s; } .stagger-3 { animation-delay: 0.35s; } .stagger-4 { animation-delay: 0.5s; } .stagger-5 { animation-delay: 0.65s; }
 
-        /* ===== Header / Nav ===== */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(12px) saturate(180%);
-            background: rgba(10,14,20,.72);
-            border-bottom: 1px solid var(--border);
-        }
-        .nav-inner {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 56px;
-        }
-        .nav-logo {
-            font-family: var(--font-mono);
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--accent);
-            letter-spacing: -0.5px;
-        }
-        .nav-logo span { color: var(--accent-2); }
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
-        .nav-links a {
-            color: var(--text-dim);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color .2s;
-            font-weight: 500;
-        }
-        .nav-links a:hover { color: var(--accent); }
+  /* ===== Reveal on scroll ===== */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
-        /* ===== Sections ===== */
-        section { padding: 80px 0; }
 
-        .section-label {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .section-label::before {
-            content: '';
-            display: inline-block;
-            width: 20px;
-            height: 1px;
-            background: var(--accent);
-            opacity: .5;
-        }
-
-        /* ===== Hero ===== */
-        .hero {
-            min-height: calc(100vh - 56px);
-            display: flex;
-            align-items: center;
-            padding-top: 0;
-        }
-        .hero-content { max-width: 620px; }
-        .hero-greeting {
-            font-family: var(--font-mono);
-            font-size: 0.95rem;
-            color: var(--accent);
-            margin-bottom: 18px;
-            letter-spacing: 0.5px;
-        }
-        .hero-name {
-            font-size: clamp(2.8rem, 6vw, 4rem);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -1.5px;
-            margin-bottom: 12px;
-            background: linear-gradient(135deg, #ffffff 0%, #c8d6e5 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero-role {
-            font-family: var(--font-mono);
-            font-size: 1.15rem;
-            color: var(--accent-2);
-            margin-bottom: 24px;
-        }
-        .hero-desc {
-            color: var(--text-dim);
-            font-size: 1.05rem;
-            max-width: 480px;
-            margin-bottom: 36px;
-        }
-        .hero-actions {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 24px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: all .25s;
-            border: none;
-            font-family: inherit;
-        }
-        .btn-primary {
-            background: var(--accent);
-            color: #0a0e14;
-        }
-        .btn-primary:hover {
-            box-shadow: 0 0 24px var(--accent-glow);
-            transform: translateY(-1px);
-        }
-        .btn-ghost {
-            background: transparent;
-            color: var(--accent-2);
-            border: 1px solid var(--border);
-        }
-        .btn-ghost:hover {
-            border-color: var(--accent-2);
-            background: var(--accent-2-glow);
-        }
-
-        /* ===== Stats Row ===== */
-        .stats-row {
-            display: flex;
-            gap: 40px;
-            margin-top: 48px;
-            padding-top: 32px;
-            border-top: 1px solid var(--border);
-        }
-        .stat-item { text-align: center; }
-        .stat-num {
-            font-family: var(--font-mono);
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
-        .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-dim);
-            margin-top: 4px;
-        }
-
-        /* ===== About ===== */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
-        }
-        .about-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 28px;
-            transition: border-color .3s, box-shadow .3s;
-        }
-        .about-card:hover {
-            border-color: rgba(255,255,255,.12);
-            box-shadow: 0 4px 24px rgba(0,0,0,.3);
-        }
-        .about-card.full { grid-column: 1 / -1; }
-        .about-card h3 {
-            font-size: 1.05rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: #e8edf3;
-        }
-        .about-card h3 .icon { margin-right: 8px; }
-        .about-card p, .about-card ul {
-            color: var(--text-dim);
-            font-size: 0.92rem;
-        }
-        .about-card ul {
-            list-style: none;
-            padding: 0;
-        }
-        .about-card ul li {
-            padding: 4px 0;
-            padding-left: 16px;
-            position: relative;
-        }
-        .about-card ul li::before {
-            content: '▹';
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-        }
-
-        /* ===== Skills ===== */
-        .skills-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .skill-tag {
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            padding: 6px 14px;
-            border-radius: 20px;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: var(--text);
-            transition: all .25s;
-            white-space: nowrap;
-        }
-        .skill-tag:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            box-shadow: 0 0 12px var(--accent-glow);
-        }
-        .skill-tag.highlight {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: rgba(0,212,170,.06);
-        }
-
-        /* ===== QR Code Section ===== */
-        .qr-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
-            align-items: center;
-        }
-        .qr-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 36px;
-            text-align: center;
-            transition: border-color .3s;
-        }
-        .qr-card:hover { border-color: var(--accent); }
-        .qr-card h3 {
-            font-size: 1rem;
-            margin-bottom: 6px;
-            color: #e8edf3;
-        }
-        .qr-card .qr-sub {
-            font-size: 0.82rem;
-            color: var(--text-dim);
-            margin-bottom: 20px;
-        }
-        .qr-placeholder {
-            width: 160px;
-            height: 160px;
-            margin: 0 auto;
-            background: #ffffff;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-            position: relative;
-            overflow: hidden;
-        }
-        .qr-placeholder svg {
-            width: 100%;
-            height: 100%;
-        }
-        /* QR corner accents */
-        .qr-placeholder::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: 10px;
-            padding: 2px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-        }
-        .contact-info-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            color: var(--text-dim);
-            font-size: 0.92rem;
-            text-decoration: none;
-            transition: color .2s;
-        }
-        .contact-item:hover { color: var(--accent); }
-        .contact-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.1rem;
-            flex-shrink: 0;
-        }
-
-        /* ===== Timeline ===== */
-        .timeline { position: relative; padding-left: 28px; }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 6px;
-            bottom: 6px;
-            width: 1px;
-            background: var(--border);
-        }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 28px;
-        }
-        .timeline-item:last-child { margin-bottom: 0; }
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -23px;
-            top: 8px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--accent);
-            border: 2px solid var(--bg);
-        }
-        .timeline-item .time {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            color: var(--accent-2);
-            margin-bottom: 2px;
-        }
-        .timeline-item h4 {
-            font-size: 0.95rem;
-            color: #e8edf3;
-            margin-bottom: 2px;
-        }
-        .timeline-item p {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-        }
-
-        /* ===== Footer ===== */
-        footer {
-            text-align: center;
-            padding: 40px 0;
-            border-top: 1px solid var(--border);
-            color: var(--text-dim);
-            font-size: 0.8rem;
-            font-family: var(--font-mono);
-        }
-        footer .heart { color: var(--accent); }
-
-        /* ===== Floating Dots Decoration ===== */
-        .float-dot {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-        }
-        .float-dot.d1 {
-            width: 120px; height: 120px;
-            background: radial-gradient(circle, rgba(0,212,170,.06) 0%, transparent 70%);
-            top: 15%; right: -40px;
-        }
-        .float-dot.d2 {
-            width: 200px; height: 200px;
-            background: radial-gradient(circle, rgba(74,158,255,.05) 0%, transparent 70%);
-            bottom: 20%; left: -80px;
-        }
-        .float-dot.d3 {
-            width: 80px; height: 80px;
-            background: radial-gradient(circle, rgba(0,212,170,.08) 0%, transparent 70%);
-            top: 50%; right: 10%;
-        }
-
-        /* ===== Responsive ===== */
-        @media (max-width: 700px) {
-            .about-grid,
-            .qr-section { grid-template-columns: 1fr; }
-            .stats-row { gap: 20px; flex-wrap: wrap; justify-content: center; }
-            .nav-links { display: none; }
-            .hero-name { font-size: 2.2rem; }
-            section { padding: 50px 0; }
-            .hero { min-height: auto; padding-top: 40px; }
-        }
-
-        /* ===== Fade-in animation ===== */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .animate-in {
-            animation: fadeUp .6s ease both;
-        }
-        .delay-1 { animation-delay: 0.1s; }
-        .delay-2 { animation-delay: 0.2s; }
-        .delay-3 { animation-delay: 0.3s; }
-        .delay-4 { animation-delay: 0.4s; }
-
-        /* ===== Cursor blink ===== */
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-        .cursor-blink {
-            display: inline-block;
-            width: 2px;
-            height: 1em;
-            background: var(--accent);
-            margin-left: 2px;
-            vertical-align: text-bottom;
-            animation: blink 1s step-end infinite;
-        }
-    </style>
+</style>
 </head>
-<body>
+<body class="text-rosewine-800 antialiased">
 
-<div class="bg-grid"></div>
-<div class="float-dot d1"></div>
-<div class="float-dot d2"></div>
-<div class="float-dot d3"></div>
+<!-- ===== Background Layers ===== -->
+<div class="bg-glow"></div>
+<div class="floral-bg"></div>
+<div class="bg-deco-geo">
+  <div class="geo g1">∞</div>
+  <div class="geo g2">{ }</div>
+  <div class="geo g3"></div>
+</div>
+<div class="vine-left"></div>
+<div class="vine-right"></div>
+<div id="petals" class="fixed inset-0 z-0 pointer-events-none overflow-hidden"></div>
 
-<!-- ===== Nav ===== -->
-<header>
-    <div class="nav-inner">
-        <a href="#" class="nav-logo">&lt;<span>Emily</span>/&gt;</a>
-        <ul class="nav-links">
-            <li><a href="#about">关于我</a></li>
-            <li><a href="#skills">技能</a></li>
-            <li><a href="#contact">联系方式</a></li>
-        </ul>
+<!-- ===== Content ===== -->
+<div class="relative z-10">
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-rosewine-50/80 backdrop-blur-md border-b border-rosewine-200/30">
+  <div class="max-w-5xl mx-auto flex items-center justify-between px-6 py-3">
+    <a href="#hero" class="w-8 h-8 rounded-full bg-rosewine-800 flex items-center justify-center text-white font-serif italic font-bold text-sm hover:bg-[#E83A5E] hover:scale-110 transition-all duration-300">G</a>
+    <div class="hidden sm:flex items-center gap-8 text-sm font-medium tracking-wider">
+      <a href="#hero"   class="text-rosewine-500 hover:text-rosewine-800 transition-colors nav-link">首页</a>
+      <a href="#hero"  class="text-rosewine-500 hover:text-rosewine-800 transition-colors nav-link" data-i18n="nav-about">关于</a>
+      <a href="#experience" class="text-rosewine-500 hover:text-rosewine-800 transition-colors nav-link" data-i18n="nav-exp">经历</a>
+      <a href="#projects"   class="text-rosewine-500 hover:text-rosewine-800 transition-colors nav-link" data-i18n="nav-projects">项目</a>
+      <a href="#portfolio" class="text-rosewine-500 hover:text-rosewine-800 transition-colors nav-link" data-i18n="nav-portfolio">作品</a>
+      <a href="#contact"    class="text-rosewine-500 hover:text-rosewine-800 transition-colors nav-link" data-i18n="nav-contact">联系</a>
     </div>
-</header>
+    <div class="flex items-center gap-2">
+      <button id="langToggle" class="flex items-center gap-0.5 bg-white/50 border border-rosewine-200/30 rounded-full p-0.5 text-xs font-semibold tracking-wide hover:border-[#E83A5E] transition-colors">
+        <span class="px-3 py-1.5 rounded-full transition-all lang-opt active bg-[#E83A5E] text-white" data-lang="zh">中</span>
+        <span class="px-3 py-1.5 rounded-full transition-all lang-opt text-rosewine-500" data-lang="en">EN</span>
+      </button>
+      <button class="sm:hidden w-8 h-8 flex flex-col items-center justify-center gap-1.5 ml-1" id="hamburger">
+        <span class="block w-5 h-0.5 bg-rosewine-700 rounded-full transition-all"></span>
+        <span class="block w-5 h-0.5 bg-rosewine-700 rounded-full transition-all"></span>
+        <span class="block w-5 h-0.5 bg-rosewine-700 rounded-full transition-all"></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="hidden sm:hidden flex-col items-center gap-6 py-6 bg-rosewine-50/98 backdrop-blur-md border-t border-rosewine-200/20">
+    <a href="#hero"   class="text-rosewine-700 font-medium tracking-wider text-base">首页</a>
+    <a href="#hero"  class="text-rosewine-700 font-medium tracking-wider text-base" data-i18n="nav-about">关于</a>
+    <a href="#experience" class="text-rosewine-700 font-medium tracking-wider text-base" data-i18n="nav-exp">经历</a>
+    <a href="#projects"   class="text-rosewine-700 font-medium tracking-wider text-base" data-i18n="nav-projects">项目</a>
+    <a href="#portfolio" class="text-rosewine-700 font-medium tracking-wider text-base" data-i18n="nav-portfolio">作品</a>
+    <a href="#contact"    class="text-rosewine-700 font-medium tracking-wider text-base" data-i18n="nav-contact">联系</a>
+  </div>
+</nav>
 
-<main class="container">
+<!-- ===== HERO (Cover) ===== -->
+<section id="hero" class="min-h-screen flex items-center justify-center pt-24 pb-12 px-6 relative">
+  <!-- ===== Tear Paper Reveal ===== -->
+  <div id="tearOverlay" class="fixed inset-0 z-[200]" style="pointer-events:none">
+    <!-- Top paper - Kraft -->
+    <div id="tearTop" class="absolute top-0 left-0 right-0 h-[52vh] transition-transform duration-800 ease-in-out" style="clip-path:polygon(0 0,100% 0,100% 85%,96% 88%,93% 83%,89% 87%,84% 82%,80% 89%,75% 84%,70% 88%,65% 83%,60% 89%,55% 84%,50% 88%,44% 83%,39% 87%,34% 81%,28% 88%,23% 84%,18% 87%,13% 82%,8% 88%,3% 84%,0 89%);background:linear-gradient(180deg,#E8D5B7 0%,#DDC9A8 40%,#D4BFA0 100%)">
+      <div class="absolute inset-0" style="background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(139,110,80,0.06) 2px,rgba(139,110,80,0.06) 4px),repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(139,110,80,0.04) 3px,rgba(139,110,80,0.04) 6px),radial-gradient(ellipse at 30% 70%,rgba(160,130,100,0.12) 0%,transparent 55%)"></div>
+    </div>
+    <!-- Bottom paper - Kraft -->
+    <div id="tearBottom" class="absolute bottom-0 left-0 right-0 h-[52vh] transition-transform duration-800 ease-in-out" style="clip-path:polygon(0 100%,100% 100%,100% 15%,96% 12%,93% 17%,89% 13%,84% 16%,80% 11%,75% 15%,70% 12%,65% 17%,60% 13%,55% 16%,50% 11%,44% 15%,39% 13%,34% 17%,28% 12%,23% 16%,18% 13%,13% 16%,8% 11%,3% 15%,0 12%);background:linear-gradient(0deg,#D4BFA0 0%,#DDC9A8 40%,#E8D5B7 100%)">
+      <div class="absolute inset-0" style="background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(139,110,80,0.06) 2px,rgba(139,110,80,0.06) 4px),repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(139,110,80,0.04) 3px,rgba(139,110,80,0.04) 6px),radial-gradient(ellipse at 70% 30%,rgba(160,130,100,0.12) 0%,transparent 55%)"></div>
+    </div>
+    <!-- Tear button -->
+    <div id="tearBtn" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[201] cursor-pointer pointer-events-auto
+      bg-[#C72A4A] text-white text-xs font-bold tracking-[3px] px-7 py-3 rounded-full shadow-xl
+      hover:bg-[#A0203A] hover:scale-110 active:scale-95 transition-all duration-300 animate-pulse">
+      ✦ RIP ✦
+    </div>
+  </div>
+  <!-- Floating flower decos -->
+  <div class="absolute top-16 left-[5%] text-3xl opacity-12 animate-float pointer-events-none">🌸</div>
+  <div class="absolute top-20 right-[5%] text-2xl opacity-10 animate-float pointer-events-none" style="animation-delay:-1.5s">🌷</div>
+  <div class="absolute bottom-20 left-[8%] text-xl opacity-10 animate-float pointer-events-none" style="animation-delay:-3s">🌼</div>
 
-    <!-- ===== Hero ===== -->
-    <section class="hero">
-        <div class="hero-content">
-            <p class="hero-greeting animate-in">👋 Hi there, 我是</p>
-            <h1 class="hero-name animate-in delay-1">Emily Zhang<span class="cursor-blink"></span></h1>
-            <p class="hero-role animate-in delay-2">Senior Frontend Engineer · 构建极致用户体验</p>
-            <p class="hero-desc animate-in delay-3">
-                5年+前端开发经验，专注于现代 Web 技术栈。热爱将复杂的产品需求转化为流畅、优雅、高性能的用户界面。相信代码是写给下一个维护者看的情书。
-            </p>
-            <div class="hero-actions animate-in delay-4">
-                <a href="mailto:emily.zhang@example.com" class="btn btn-primary">📬 联系我</a>
-                <a href="#contact" class="btn btn-ghost">了解更多 ↓</a>
-            </div>
-            <div class="stats-row animate-in delay-4">
-                <div class="stat-item">
-                    <div class="stat-num">5+</div>
-                    <div class="stat-label">年经验</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-num">30+</div>
-                    <div class="stat-label">交付项目</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-num">10K+</div>
-                    <div class="stat-label">GitHub Stars</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-num">∞</div>
-                    <div class="stat-label">学习热情</div>
-                </div>
-            </div>
+  <div class="max-w-5xl w-full flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+    <!-- LEFT: Text + Character -->
+    <div class="flex-1 text-center lg:text-left">
+      <p class="text-xs font-medium tracking-[5px] text-rosewine-500 mb-5 animate-fade stagger-1">W E L C O M E</p>
+      <h1 class="font-serif text-[clamp(2rem,5.5vw,3.8rem)] font-bold leading-[1.2] text-rosewine-800 tracking-wide pb-2 overflow-visible animate-fade stagger-2" data-i18n="hero-tagline">
+        在<em class="italic font-normal bg-gradient-to-r from-[#E83A5E] to-[#C72A4A] bg-clip-text text-transparent pr-2">苹果&nbsp;</em>面前<br>
+        人人都是<em class="italic font-normal bg-gradient-to-r from-[#E83A5E] to-[#C72A4A] bg-clip-text text-transparent pr-2">牛顿&nbsp;</em>
+      </h1>
+      <!-- Cute Character + Speech -->
+      <div class="flex items-center justify-center lg:justify-start gap-3 mt-6 animate-fade stagger-3">
+        <!-- Cute Character Image -->
+        <img src="character.png" alt="character" class="w-20 sm:w-24 h-auto shrink-0 drop-shadow-lg" style="filter:drop-shadow(0 4px 12px rgba(200,150,160,0.3))">
+        <!-- Speech Bubble -->
+        <div class="relative bg-white rounded-2xl rounded-bl-sm border-2 border-rosewine-300/50 shadow-md px-4 py-2.5">
+          <div class="absolute -left-2 top-6 w-3 h-3 bg-white border-l-2 border-b-2 border-rosewine-300/50 rotate-45"></div>
+          <p class="text-sm sm:text-base font-bold text-rosewine-800 whitespace-nowrap">Hi! I'm <span class="text-[#E83A5E]">Xin Yu</span> ✌️</p>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- ===== About ===== -->
-    <section id="about">
-        <p class="section-label">About</p>
-        <div class="about-grid">
-            <div class="about-card">
-                <h3><span class="icon">👩‍💻</span>自我介绍</h3>
-                <p>
-                    我是 Emily，一名来自上海的前端工程师，目前就职于一家知名互联网公司。
-                    我的日常围绕 <strong style="color:var(--accent);">React、TypeScript、Vue</strong> 等技术展开。
-                    我相信优秀的前端代码不仅要「能用」，更要「好用」和「好看」——像素级别的还原、丝滑的交互体验、清晰可维护的代码结构，是我对每一个交付物的要求。
-                </p>
-            </div>
-            <div class="about-card">
-                <h3><span class="icon">🎯</span>技术理念</h3>
-                <ul>
-                    <li>用户体验 > 框架选型</li>
-                    <li>可维护性 = 生产力</li>
-                    <li>性能优化是用户体验的一部分</li>
-                    <li>组件设计遵循「单一职责」</li>
-                    <li>保持对新技术的敏感度和判断力</li>
-                </ul>
-            </div>
-            <div class="about-card full">
-                <h3><span class="icon">📖</span>职业经历</h3>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="time">2023.03 — 至今</div>
-                        <h4>高级前端工程师 · TechCorp</h4>
-                        <p>主导设计系统重构，搭建 Monorepo 架构；推动微前端方案落地，核心业务模块加载速度提升 40%</p>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time">2021.06 — 2023.02</div>
-                        <h4>前端工程师 · StartupHub</h4>
-                        <p>负责 SaaS 平台从 0 到 1 的前端架构设计；独立开发组件库，覆盖 200+ 业务场景</p>
-                    </div>
-                    <div class="timeline-item">
-                        <div class="time">2020.07 — 2021.05</div>
-                        <h4>初级前端工程师 · WebStudio</h4>
-                        <p>参与多个企业级管理系统开发，深耕 React 生态和前端工程化</p>
-                    </div>
-                </div>
-            </div>
+    <!-- RIGHT: Student ID Card -->
+    <div class="flex-shrink-0 w-full max-w-md lg:max-w-lg animate-fade stagger-3">
+      <div class="flex bg-white rounded-2xl shadow-xl shadow-rosewine-200/25 border-2 border-rosewine-200/50 overflow-hidden -rotate-[1.5deg] hover:rotate-0 hover:-translate-y-1.5 transition-all duration-500 relative group">
+        <!-- Lanyard clip -->
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-8 bg-white border-[3px] border-rosewine-200/60 rounded-full z-10"></div>
+        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-2.5 h-6 bg-[repeating-linear-gradient(to_bottom,#F4A7B9_0,#F4A7B9_3px,transparent_3px,transparent_6px)] rounded-full z-10"></div>
+        <!-- Photo strip (left) -->
+        <div class="flex-shrink-0 w-36 sm:w-40 lg:w-44 bg-gradient-to-br from-macaron-pink-light via-macaron-lavender-light to-macaron-blue-light flex flex-col items-center justify-center gap-3 p-6 border-r-2 border-dashed border-rosewine-200/50">
+          <div class="w-26 h-32 sm:w-28 sm:h-36 rounded-2xl border-[5px] border-white shadow-lg overflow-hidden">
+            <img src="photo.jpg" alt="Xin Yu" class="w-full h-full object-cover">
+          </div>
+          <span class="text-xs font-bold tracking-widest text-rosewine-400 bg-white/75 px-3 py-1.5 rounded-full" data-i18n="card-label">个人信息</span>
         </div>
-    </section>
-
-    <!-- ===== Skills ===== -->
-    <section id="skills">
-        <p class="section-label">Skills</p>
-        <div class="skills-cloud">
-            <span class="skill-tag highlight">TypeScript</span>
-            <span class="skill-tag highlight">React</span>
-            <span class="skill-tag highlight">Vue 3</span>
-            <span class="skill-tag highlight">Next.js</span>
-            <span class="skill-tag">Nuxt</span>
-            <span class="skill-tag">Tailwind CSS</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">GraphQL</span>
-            <span class="skill-tag">Webpack</span>
-            <span class="skill-tag highlight">Vite</span>
-            <span class="skill-tag">ESLint / Prettier</span>
-            <span class="skill-tag">Jest</span>
-            <span class="skill-tag">Playwright</span>
-            <span class="skill-tag">Storybook</span>
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">GitHub Actions</span>
-            <span class="skill-tag">Figma</span>
-            <span class="skill-tag">Monorepo</span>
-            <span class="skill-tag">微前端</span>
-            <span class="skill-tag">性能优化</span>
+        <!-- Info (right) -->
+        <div class="flex-1 p-6 sm:p-7 flex flex-col justify-center gap-3.5">
+          <div>
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-wider text-rosewine-800" data-i18n="hero-name">于鑫</div>
+            <div class="text-sm font-semibold text-rosewine-400 tracking-[2px]">XIN YU</div>
+          </div>
+          <div class="h-px bg-gradient-to-r from-macaron-pink via-macaron-lavender to-transparent rounded-full"></div>
+          <div class="grid gap-2.5">
+            <div class="flex items-center gap-3"><span class="text-base w-5 text-center">🏫</span><span class="text-xs font-semibold text-rosewine-400 tracking-wide w-10 shrink-0" data-i18n="card-edu">学校</span><span class="text-base text-rosewine-700 font-medium truncate" data-i18n="card-edu-val">Boston University</span></div>
+            <div class="flex items-center gap-3"><span class="text-base w-5 text-center">🎓</span><span class="text-xs font-semibold text-rosewine-400 tracking-wide w-10 shrink-0" data-i18n="card-major">专业</span><span class="text-base text-rosewine-700 font-medium truncate" data-i18n="card-major-val">全球营销管理</span></div>
+            <div class="flex items-center gap-3"><span class="text-sm w-5 text-center">📍</span><span class="text-xs font-semibold text-rosewine-400 tracking-wide w-10 shrink-0" data-i18n="card-loc">城市</span><span class="text-base text-rosewine-700 font-medium truncate" data-i18n="card-loc-val">中国 · 苏州</span></div>
+            <div class="flex items-center gap-3"><span class="text-sm w-5 text-center">📧</span><span class="text-xs font-semibold text-rosewine-400 tracking-wide w-10 shrink-0">Email</span><span class="text-base text-rosewine-700 font-medium truncate">1874220185@qq.com</span></div>
+            <div class="flex items-center gap-3"><span class="text-sm w-5 text-center">📱</span><span class="text-xs font-semibold text-rosewine-400 tracking-wide w-10 shrink-0">Tel</span><span class="text-sm text-rosewine-700 font-medium">15862530231</span></div>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
 
-    <!-- ===== Contact / QR ===== -->
-    <section id="contact">
-        <p class="section-label">Contact</p>
-        <div class="qr-section">
-            <!-- WeChat QR -->
-            <div class="qr-card">
-                <h3>📱 微信</h3>
-                <p class="qr-sub">扫码添加好友，请备注来意</p>
-                <div class="qr-placeholder">
-                    <!-- QR Code SVG for "WeChat: emily_dev" -->
-                    <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-                        <rect width="128" height="128" fill="#fff"/>
-                        <!-- QR Finder patterns (top-left) -->
-                        <rect x="0" y="0" width="34" height="34" fill="#0a0e14"/>
-                        <rect x="6" y="6" width="22" height="22" fill="#fff"/>
-                        <rect x="12" y="12" width="10" height="10" fill="#0a0e14"/>
-                        <!-- QR Finder patterns (top-right) -->
-                        <rect x="94" y="0" width="34" height="34" fill="#0a0e14"/>
-                        <rect x="100" y="6" width="22" height="22" fill="#fff"/>
-                        <rect x="106" y="12" width="10" height="10" fill="#0a0e14"/>
-                        <!-- QR Finder patterns (bottom-left) -->
-                        <rect x="0" y="94" width="34" height="34" fill="#0a0e14"/>
-                        <rect x="6" y="100" width="22" height="22" fill="#fff"/>
-                        <rect x="12" y="106" width="10" height="10" fill="#0a0e14"/>
-                        <!-- Simulated QR data modules -->
-                        <g fill="#0a0e14">
-                            <!-- Right side data -->
-                            <rect x="40" y="4" width="4" height="4"/><rect x="48" y="4" width="4" height="4"/>
-                            <rect x="56" y="4" width="4" height="4"/><rect x="64" y="4" width="4" height="4"/>
-                            <rect x="72" y="4" width="4" height="4"/><rect x="80" y="4" width="4" height="4"/>
-                            <rect x="88" y="4" width="4" height="4"/>
-                            <rect x="40" y="12" width="4" height="4"/><rect x="56" y="12" width="4" height="4"/>
-                            <rect x="64" y="12" width="4" height="4"/><rect x="80" y="12" width="4" height="4"/>
-                            <rect x="40" y="20" width="4" height="4"/><rect x="48" y="20" width="4" height="4"/>
-                            <rect x="56" y="20" width="4" height="4"/><rect x="72" y="20" width="4" height="4"/>
-                            <rect x="88" y="20" width="4" height="4"/>
-                            <rect x="40" y="28" width="4" height="4"/><rect x="64" y="28" width="4" height="4"/>
-                            <rect x="72" y="28" width="4" height="4"/><rect x="80" y="28" width="4" height="4"/>
-                            <!-- Middle data rows -->
-                            <rect x="4" y="40" width="4" height="4"/><rect x="12" y="40" width="4" height="4"/>
-                            <rect x="28" y="40" width="4" height="4"/><rect x="40" y="40" width="4" height="4"/>
-                            <rect x="48" y="40" width="4" height="4"/><rect x="56" y="40" width="4" height="4"/>
-                            <rect x="64" y="40" width="4" height="4"/><rect x="72" y="40" width="4" height="4"/>
-                            <rect x="80" y="40" width="4" height="4"/><rect x="88" y="40" width="4" height="4"/>
-                            <rect x="96" y="40" width="4" height="4"/><rect x="112" y="40" width="4" height="4"/>
-                            <rect x="120" y="40" width="4" height="4"/>
-                            <rect x="4" y="48" width="4" height="4"/><rect x="20" y="48" width="4" height="4"/>
-                            <rect x="28" y="48" width="4" height="4"/><rect x="40" y="48" width="4" height="4"/>
-                            <rect x="56" y="48" width="4" height="4"/><rect x="72" y="48" width="4" height="4"/>
-                            <rect x="88" y="48" width="4" height="4"/><rect x="96" y="48" width="4" height="4"/>
-                            <rect x="104" y="48" width="4" height="4"/><rect x="120" y="48" width="4" height="4"/>
-                            <rect x="12" y="56" width="4" height="4"/><rect x="20" y="56" width="4" height="4"/>
-                            <rect x="40" y="56" width="4" height="4"/><rect x="48" y="56" width="4" height="4"/>
-                            <rect x="64" y="56" width="4" height="4"/><rect x="80" y="56" width="4" height="4"/>
-                            <rect x="96" y="56" width="4" height="4"/><rect x="112" y="56" width="4" height="4"/>
-                            <rect x="4" y="64" width="4" height="4"/><rect x="20" y="64" width="4" height="4"/>
-                            <rect x="28" y="64" width="4" height="4"/><rect x="40" y="64" width="4" height="4"/>
-                            <rect x="56" y="64" width="4" height="4"/><rect x="64" y="64" width="4" height="4"/>
-                            <rect x="80" y="64" width="4" height="4"/><rect x="88" y="64" width="4" height="4"/>
-                            <rect x="104" y="64" width="4" height="4"/><rect x="120" y="64" width="4" height="4"/>
-                            <rect x="4" y="72" width="4" height="4"/><rect x="12" y="72" width="4" height="4"/>
-                            <rect x="28" y="72" width="4" height="4"/><rect x="48" y="72" width="4" height="4"/>
-                            <rect x="64" y="72" width="4" height="4"/><rect x="72" y="72" width="4" height="4"/>
-                            <rect x="88" y="72" width="4" height="4"/><rect x="104" y="72" width="4" height="4"/>
-                            <rect x="112" y="72" width="4" height="4"/>
-                            <rect x="12" y="80" width="4" height="4"/><rect x="20" y="80" width="4" height="4"/>
-                            <rect x="40" y="80" width="4" height="4"/><rect x="56" y="80" width="4" height="4"/>
-                            <rect x="72" y="80" width="4" height="4"/><rect x="80" y="80" width="4" height="4"/>
-                            <rect x="96" y="80" width="4" height="4"/><rect x="112" y="80" width="4" height="4"/>
-                            <rect x="120" y="80" width="4" height="4"/>
-                            <rect x="4" y="88" width="4" height="4"/><rect x="20" y="88" width="4" height="4"/>
-                            <rect x="28" y="88" width="4" height="4"/><rect x="48" y="88" width="4" height="4"/>
-                            <rect x="64" y="88" width="4" height="4"/><rect x="72" y="88" width="4" height="4"/>
-                            <rect x="88" y="88" width="4" height="4"/><rect x="104" y="88" width="4" height="4"/>
-                            <!-- Bottom row above finder -->
-                            <rect x="40" y="96" width="4" height="4"/><rect x="48" y="96" width="4" height="4"/>
-                            <rect x="56" y="96" width="4" height="4"/><rect x="64" y="96" width="4" height="4"/>
-                            <rect x="72" y="96" width="4" height="4"/><rect x="80" y="96" width="4" height="4"/>
-                            <rect x="88" y="96" width="4" height="4"/>
-                            <rect x="40" y="104" width="4" height="4"/><rect x="56" y="104" width="4" height="4"/>
-                            <rect x="72" y="104" width="4" height="4"/><rect x="88" y="104" width="4" height="4"/>
-                            <rect x="40" y="112" width="4" height="4"/><rect x="48" y="112" width="4" height="4"/>
-                            <rect x="64" y="112" width="4" height="4"/><rect x="80" y="112" width="4" height="4"/>
-                            <rect x="88" y="112" width="4" height="4"/>
-                            <rect x="48" y="120" width="4" height="4"/><rect x="56" y="120" width="4" height="4"/>
-                            <rect x="72" y="120" width="4" height="4"/><rect x="80" y="120" width="4" height="4"/>
-                        </g>
-                    </svg>
-                </div>
-            </div>
-            <!-- Contact Info -->
-            <div class="contact-info-card">
-                <a href="mailto:emily.zhang@example.com" class="contact-item">
-                    <span class="contact-icon">📧</span>
-                    <span>emily.zhang@example.com</span>
-                </a>
-                <a href="https://github.com" target="_blank" rel="noopener" class="contact-item">
-                    <span class="contact-icon">🐙</span>
-                    <span>github.com/emily-dev</span>
-                </a>
-                <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-item">
-                    <span class="contact-icon">💼</span>
-                    <span>linkedin.com/in/emily-zhang</span>
-                </a>
-                <div style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--border);">
-                    <p style="color: var(--text-dim); font-size: 0.82rem;">
-                        💡 <strong style="color: var(--accent);">保持开放合作</strong> — 无论你是招聘者、技术同行，还是偶然路过，欢迎随时与我联系交流！
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- CONTINUE + Scroll -->
+  <div class="absolute bottom-8 flex flex-col items-center gap-3 animate-fade stagger-4">
+    <a href="#experience" class="inline-flex items-center gap-2 px-8 py-3 bg-[#E83A5E] text-white rounded-full text-xs font-semibold tracking-[3px] shadow-lg shadow-[#E83A5E]/20 hover:bg-[#C72A4A] hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#C72A4A]/30 transition-all duration-300">
+      CONTINUE
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <span class="text-[9px] tracking-[3px] text-rosewine-300">SCROLL</span>
+    <div class="w-px h-6 bg-gradient-to-b from-rosewine-300 to-transparent animate-float"></div>
+  </div>
+</section>
 
-</main>
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience" class="min-h-[85vh] flex items-center justify-center px-6 py-12">
+  <div class="max-w-2xl w-full">
+    <div class="text-center mb-6 reveal">
+      <div class="text-base tracking-[6px] text-rosewine-300/50 mb-1">🌷 🌷 🌷 🌷 🌷</div>
+      <h2 class="inline-block text-xl font-extrabold tracking-wider text-white px-7 py-2 rounded-2xl bg-gradient-to-r from-macaron-mint to-macaron-mint-dark shadow-lg shadow-macaron-mint/20 mt-3" data-i18n="exp-title">工作与实习经历</h2>
+    </div>
+    <div class="relative pl-10 sm:pl-12" id="timeline"></div>
+  </div>
+</section>
 
-<footer>
-    <p>Built with <span class="heart">♥</span> by Emily Zhang · 2026 · 简约即高级</p>
+<!-- ===== PROJECTS ===== -->
+<section id="projects" class="min-h-[85vh] flex items-center justify-center px-6 py-12">
+  <div class="max-w-4xl w-full">
+    <div class="text-center mb-6 reveal">
+      <div class="text-base tracking-[6px] text-rosewine-300/50 mb-1">🌟 🌟 🌟 🌟 🌟</div>
+      <h2 class="inline-block text-xl font-extrabold tracking-wider text-white px-7 py-2 rounded-2xl bg-gradient-to-r from-macaron-peach to-macaron-peach-dark shadow-lg shadow-macaron-peach/20 mt-3" data-i18n="projects-title">项目经历</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4" id="projectsGrid"></div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills" class="min-h-[40vh] flex items-center justify-center px-6 py-10">
+  <div class="max-w-3xl w-full">
+    <div class="text-center mb-6 reveal">
+      <div class="text-base tracking-[6px] text-rosewine-300/50 mb-1">🎀 🎀 🎀 🎀 🎀</div>
+      <h2 class="inline-block text-xl font-extrabold tracking-wider text-white px-7 py-2 rounded-2xl bg-gradient-to-r from-macaron-blue to-macaron-blue-dark shadow-lg shadow-macaron-blue/20 mt-3" data-i18n="skills-title">技能专长</h2>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" id="skillsGrid"></div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section id="portfolio" class="min-h-[40vh] flex items-center justify-center px-6 py-10">
+  <div class="max-w-5xl w-full">
+    <div class="text-center mb-6 reveal">
+      <div class="text-base tracking-[6px] text-rosewine-300/50 mb-1">🎨 🎨 🎨 🎨 🎨</div>
+      <h2 class="inline-block text-xl font-extrabold tracking-wider text-white px-7 py-2 rounded-2xl bg-gradient-to-r from-macaron-lavender to-macaron-lavender-dark shadow-lg shadow-macaron-lavender/20 mt-3" data-i18n="portfolio-title">作品集</h2>
+      <p class="text-xs tracking-widest text-rosewine-400 mt-2" data-i18n="portfolio-sub">Portfolio</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-4 sm:gap-5" id="portfolioIcons"></div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="min-h-[35vh] flex items-center justify-center px-6 py-10">
+  <div class="max-w-sm w-full text-center">
+    <div class="mb-8 reveal">
+      <div class="text-base tracking-[6px] text-rosewine-300/50 mb-1">💌 💌 💌 💌 💌</div>
+      <h2 class="inline-block text-xl font-extrabold tracking-wider text-white px-7 py-2 rounded-2xl bg-gradient-to-r from-macaron-yellow to-macaron-yellow-dark shadow-lg shadow-macaron-yellow/20 mt-3" data-i18n="contact-title">联系我</h2>
+    </div>
+    <div class="reveal">
+      <p class="text-sm text-rosewine-600 tracking-wide">📧 1874220185@qq.com</p>
+      <p class="text-sm text-rosewine-600 tracking-wide mt-1">📱 15862530231</p>
+      <div class="flex justify-center gap-4 mt-5">
+        <a href="mailto:1874220185@qq.com" class="w-10 h-10 rounded-full border border-rosewine-300/30 flex items-center justify-center text-lg text-rosewine-500 hover:border-[#E83A5E] hover:text-[#E83A5E] hover:bg-[#E83A5E]/5 hover:-translate-y-1 transition-all duration-300">📧</a>
+        <a href="tel:15862530231" class="w-10 h-10 rounded-full border border-rosewine-300/30 flex items-center justify-center text-lg text-rosewine-500 hover:border-[#7ECBA1] hover:text-[#7ECBA1] hover:bg-[#7ECBA1]/5 hover:-translate-y-1 transition-all duration-300">📱</a>
+        <a href="#" class="w-10 h-10 rounded-full border border-rosewine-300/30 flex items-center justify-center text-lg text-rosewine-500 hover:border-[#A894D8] hover:text-[#A894D8] hover:bg-[#A894D8]/5 hover:-translate-y-1 transition-all duration-300">💼</a>
+        <a href="#" class="w-10 h-10 rounded-full border border-rosewine-300/30 flex items-center justify-center text-lg text-rosewine-500 hover:border-[#F0B898] hover:text-[#F0B898] hover:bg-[#F0B898]/5 hover:-translate-y-1 transition-all duration-300">💬</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center py-8 border-t border-rosewine-200/20 text-xs text-rosewine-400 tracking-widest">
+  <p>✿ &copy; 2026 Xin Yu &mdash; Made with Love ✿</p>
 </footer>
 
-<!-- ===== Scroll reveal ===== -->
+</div><!-- .content -->
+
 <script>
-    // Intersection Observer for scroll-triggered animations
-    const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+// ==================== i18n ====================
+const i18n = {
+  zh: {
+    'nav-about':'关于','nav-exp':'经历','nav-projects':'项目','nav-portfolio':'作品','nav-contact':'联系',
+    'hero-name':'于鑫',
+    'hero-tagline':'在<em class="italic font-normal bg-gradient-to-r from-[#E83A5E] to-[#C72A4A] bg-clip-text text-transparent pr-2">苹果&nbsp;</em>面前<br>人人都是<em class="italic font-normal bg-gradient-to-r from-[#E83A5E] to-[#C72A4A] bg-clip-text text-transparent pr-2">牛顿&nbsp;</em>',
+    'card-label':'个人信息','card-edu':'学校','card-edu-val':'Boston University','card-major':'专业','card-major-val':'全球营销管理','card-loc':'城市','card-loc-val':'中国 · 苏州',
+    'about-title':'关于我',
+    'exp-title':'工作与实习经历',
+    'projects-title':'项目经历',
+    'skills-title':'技能专长',
+    'contact-title':'联系我',
+    'portfolio-title':'作品集','portfolio-sub':'Portfolio',
+    portfolio:[
+      {thumb:'2.jpg',title:'达人孵化',cat:'爆款选题',desc:'0-1盘活断更帐号',url:'https://www.xiaohongshu.com/discovery/item/69bfaf76000000001d01cf8b?source=webshare&xhsshare=pc_web&xsec_token=ABUPVdqoU7wFnBzHWea3Z39CauVvi1oyeSsodb5QHJ8LE=&xsec_source=pc_share'},
+      {thumb:'3.jpg',title:'影评搞笑',cat:'抖音爆款',desc:'835万播放搞笑视频',url:'404'},
+      {thumb:'4.jpg',title:'明星二创',cat:'抖音明星',desc:'最高播放29w',url:'https://www.douyin.com/user/MS4wLjABAAAAZdrqRwHg65p1pYiiZCG8JzVeVYW0ax4KexKD0ZG8M6o?from_tab_name=main'},
+      {thumb:'5.jpg',title:'明星二创',cat:'小红书明星',desc:'峰值浏览27w、点赞3w',url:'https://www.xiaohongshu.com/user/profile/57aa10ab5e87e73892bf51dd?xsec_token=ABJI5OgEBRIT7-Mmodz4f09ZSGkPLWtDa6u2nqHZL2ix0%3D&xsec_source=pc_search'},
+      {thumb:'1.jpg',title:'萌宠治愈',cat:'萌宠内容',desc:'宠物IP品牌变现',url:'https://www.xiaohongshu.com/user/profile/5e1ab10000000000010079f7'},
+    ],
+    experience:[
+      {date:'2026.01 – 2026.06',title:'内容运营专员',org:'大禹网络',color:'#F4A7B9',glow:'rgba(244,167,185,0.18)',desc:[
+        '管理6个小红书美妆博主矩阵号，对标竞品分析，追踪新兴趋势，识别"亚裔对比妆"等高潜力内容方向',
+        '策划差异化内容，<span class="text-macaron-pink-dark font-semibold">单篇均8万+阅读</span>',
+        '打造亚裔对比妆爆款：<span class="text-macaron-pink-dark font-semibold">单篇70万+阅读、1.9万点赞、1.7万收藏</span>，单周涨粉15%',
+        '盘活沉睡母婴账号，1.5个月点赞50→800+，品牌报价1.2万→1.7万，获CHANEL唇釉合作',
+        '复盘核心指标，<span class="text-macaron-pink-dark font-semibold">整体互动率提升20%</span>',
+        '跨部门协作：协调剪辑、产品、商务团队保障高效落地'
+      ]},
+      {date:'2023.06 – 2023.08',title:'广告运营实习生 · 雅诗兰黛小红书聚光投放',org:'华扬联众数字技术有限公司',color:'#A8E6CF',glow:'rgba(168,230,207,0.22)',desc:[
+        '分析高端护肤竞品素材，整理细分关键词，划分目标人群画像',
+        '执行小红书聚光投放，<span class="text-macaron-mint-dark font-semibold">管理月均百万级广告预算，1000万+品牌曝光</span>',
+        '监控关键指标，根据人群与城市表现调整定向与创意，持续优化转化'
+      ]},
+      {date:'2020.06 – 2020.08',title:'新媒体运营',org:'五彩教育',color:'#C3B1E1',glow:'rgba(195,177,225,0.22)',desc:[
+        '拍摄剪辑<span class="text-macaron-lavender-dark font-semibold">120+条课堂视频</span>，建立视觉素材库',
+        '运营<span class="text-macaron-lavender-dark font-semibold">2万+粉丝公众号</span>，打开率3.2%→6.8%，单篇最高1.2万+阅读',
+        '统筹5场教育展，<span class="text-macaron-lavender-dark font-semibold">场均30+线索，转化率18%</span>',
+        '分析数据优化排期，线上咨询量环比增长20%'
+      ]}
+    ],
+    projects:[
+      {icon:'📱',title:'个人新媒体矩阵运营',subtitle:'小红书 / 抖音 · 2022.06 至今',colorAccent:'text-macaron-peach-dark',desc:[
+        '抖音+小红书双平台矩阵，覆盖<span class="text-macaron-peach-dark font-semibold">明星混剪、生活搞笑、宠物治愈</span>三大赛道，4个差异化账号',
+        '独立完成选题、剪辑与特效，打造可持续内容体系',
+        '<span class="text-macaron-peach-dark font-semibold">明星混剪</span>：抖音29万播放 / 小红书27万播放+3万点赞',
+        '<span class="text-macaron-peach-dark font-semibold">搞笑短视频</span>：抖音单条835万播放+24万点赞',
+        '<span class="text-macaron-peach-dark font-semibold">宠物内容</span>：小红书60万播放+12万点赞，3篇破20万',
+        '总结爆款共性：反差感+幽默特效更吸粉，据此优化选题与封面',
+        '建立治愈系IP，获品牌合作并实现流量变现'
+      ],techs:['矩阵运营','内容策划','视频剪辑','数据分析','品牌变现'],stats:['835万播放','24万点赞','4账号'],bgGrad:'from-macaron-pink-light via-macaron-peach-light to-macaron-mint-light'},
+      {icon:'🌾',title:'镇安滞销农产品公益帮扶项目',subtitle:'大学生创新项目队长 · 校级一等奖 · 2023.09 – 2024.07',colorAccent:'text-macaron-lavender-dark',desc:[
+        '走访<span class="text-macaron-lavender-dark font-semibold">50户农户</span>，调研魔芋等农产品滞销痛点',
+        '确立<span class="text-macaron-lavender-dark font-semibold">年轻化国潮品牌定位</span>，改善乡村农产品包装审美短板',
+        '4天内独立完成<span class="text-macaron-lavender-dark font-semibold">30+页项目策划书</span>，参考好利来视觉逻辑',
+        '搭建线上直播+线下门店+校园活动全渠道策略，建立农户-校园大使销售通路'
+      ],techs:['市场调研','品牌定位','整合营销','包装设计','渠道搭建'],stats:['校级一等奖','50户走访','30+页方案'],bgGrad:'from-macaron-lavender-light via-macaron-yellow-light to-macaron-blue-light'}
+    ],
+    skills:[
+      {icon:'🌐',name:'英语能力',desc:'TOEFL 100 · 海外留学 · 工作语言',level:90,bar:'#F4A7B9'},
+      {icon:'💻',name:'Office',desc:'Word / Excel / PPT 熟练',level:88,bar:'#A8E6CF'},
+      {icon:'📊',name:'Tableau',desc:'数据可视化与看板搭建',level:78,bar:'#C3B1E1'},
+      {icon:'✂️',name:'Canva / 剪映',desc:'海报设计 · 视频剪辑 · 特效',level:88,bar:'#FFD1B8'},
+      {icon:'🗄️',name:'SQL',desc:'基础查询与数据分析',level:60,bar:'#A8D8EA'},
+      {icon:'📈',name:'Google Ads',desc:'搜索广告投放与优化',level:68,bar:'#F5D998'},
+      {icon:'🤖',name:'Vibecoding',desc:'AI辅助内容制作与交互页面搭建',level:72,bar:'#F4A7B9'},
+      {icon:'🎯',name:'品牌策略',desc:'竞品分析 · 定位 · 整合营销',level:82,bar:'#A8E6CF'},
+    ]
+  },
+  en: {
+    'nav-about':'About','nav-exp':'Exp','nav-projects':'Projects','nav-portfolio':'Portfolio','nav-contact':'Contact',
+    'hero-name':'Xin Yu',
+    'hero-tagline':'Before an <em class="italic font-normal bg-gradient-to-r from-[#E83A5E] to-[#C72A4A] bg-clip-text text-transparent pr-2">apple&nbsp;</em><br>everyone is <em class="italic font-normal bg-gradient-to-r from-[#E83A5E] to-[#C72A4A] bg-clip-text text-transparent pr-2">Newton&nbsp;</em>',
+    'card-label':'Personal Info','card-edu':'School','card-edu-val':'Boston University','card-major':'Major','card-major-val':'Global Marketing Mgmt','card-loc':'City','card-loc-val':'Suzhou, China',
+    'about-title':'About Me',
+    'exp-title':'Work & Internship',
+    'projects-title':'Projects',
+    'skills-title':'Skills',
+    'contact-title':'Contact Me',
+    'portfolio-title':'Portfolio','portfolio-sub':'Portfolio',
+    portfolio:[
+      {thumb:'2.jpg',title:'Creator Incubation',cat:'Viral Topics',desc:'0-1 revitalized inactive account',url:'https://www.xiaohongshu.com/discovery/item/69bfaf76000000001d01cf8b?source=webshare&xhsshare=pc_web&xsec_token=ABUPVdqoU7wFnBzHWea3Z39CauVvi1oyeSsodb5QHJ8LE=&xsec_source=pc_share'},
+      {thumb:'3.jpg',title:'Comedy Review',cat:'Douyin Viral',desc:'8.35M views comedy video',url:'404'},
+      {thumb:'4.jpg',title:'Celebrity Remix',cat:'Douyin Celeb',desc:'290K views on Douyin',url:'https://www.douyin.com/user/MS4wLjABAAAAZdrqRwHg65p1pYiiZCG8JzVeVYW0ax4KexKD0ZG8M6o?from_tab_name=main'},
+      {thumb:'5.jpg',title:'Celebrity Remix',cat:'RED Celeb',desc:'270K views, 30K likes on RED',url:'https://www.xiaohongshu.com/user/profile/57aa10ab5e87e73892bf51dd?xsec_token=ABJI5OgEBRIT7-Mmodz4f09ZSGkPLWtDa6u2nqHZL2ix0%3D&xsec_source=pc_search'},
+      {thumb:'1.jpg',title:'Healing Pets',cat:'Pet Content',desc:'Pet IP brand monetization',url:'https://www.xiaohongshu.com/user/profile/5e1ab10000000000010079f7'},
+    ],
+    experience:[
+      {date:'2026.01 – 2026.06',title:'Content Operations Specialist',org:'Dayu Network',color:'#F4A7B9',glow:'rgba(244,167,185,0.18)',desc:[
+        'Managed a <span class="text-macaron-pink-dark font-semibold">6-account RED matrix</span> for beauty influencers; identified "Asian contrast makeup" as high-potential direction',
+        'Created differentiated content; <span class="text-macaron-pink-dark font-semibold">avg 80,000+ reads/post</span>',
+        'Viral hit: <span class="text-macaron-pink-dark font-semibold">700K+ reads, 19K likes, 17K saves</span>; 15% follower growth in one week',
+        'Revitalized mom blogger: likes 50→800+; brand deal ¥12K→¥17K; secured CHANEL lip gloss deal',
+        'Reviewed impressions, reads, CPM, CPE; <span class="text-macaron-pink-dark font-semibold">engagement rate +20%</span>',
+        'Cross-functional collaboration with editing, product & business teams'
+      ]},
+      {date:'2023.06 – 2023.08',title:'Advertising Ops Intern · Estée Lauder RED Juguang',org:'Hylink Digital Solutions Co., Ltd',color:'#A8E6CF',glow:'rgba(168,230,207,0.22)',desc:[
+        'Analyzed premium skincare competitor creatives; organized niche keywords and audience personas',
+        'Executed RED Juguang campaigns; <span class="text-macaron-mint-dark font-semibold">managed ¥1M+ monthly budget, 10M+ brand impressions</span>',
+        'Monitored campaign metrics; adjusted targeting & creatives by audience and city performance'
+      ]},
+      {date:'2020.06 – 2020.08',title:'Social Media Operations',org:'Wucai Education',color:'#C3B1E1',glow:'rgba(195,177,225,0.22)',desc:[
+        'Filmed & edited <span class="text-macaron-lavender-dark font-semibold">120+ classroom videos</span>; built visual asset library',
+        'Managed <span class="text-macaron-lavender-dark font-semibold">20K+ follower WeChat account</span>; open rate 3.2%→6.8%; single post 12K+ reads',
+        'Coordinated 5 education fairs; <span class="text-macaron-lavender-dark font-semibold">avg 30+ leads/event, 18% conversion</span>',
+        'Analyzed metrics; online inquiries +20% MoM; cross-team collaboration'
+      ]}
+    ],
+    projects:[
+      {icon:'📱',title:'Personal New Media Matrix Operations',subtitle:'RED / TikTok · 2022.06 – Present',colorAccent:'text-macaron-peach-dark',desc:[
+        'Dual-platform matrix: <span class="text-macaron-peach-dark font-semibold">celebrity remix, comedy, healing pet content</span>; 4 accounts',
+        'Independent topic selection, editing & effects; sustainable content system',
+        '<span class="text-macaron-peach-dark font-semibold">Celebrity remix</span>: 290K views TikTok / 270K views + 30K likes RED',
+        '<span class="text-macaron-peach-dark font-semibold">Comedy shorts</span>: 8.35M views + 240K likes (single video)',
+        '<span class="text-macaron-peach-dark font-semibold">Pet content</span>: 600K views + 120K likes RED; 3 posts 200K+',
+        'Key insight: contrast + humorous SFX drives engagement; optimized topics & covers',
+        'Built healing-style IP; secured brand partnerships & monetized traffic'
+      ],techs:['Matrix Ops','Content Strategy','Video Editing','Data Analytics','Monetization'],stats:['8.35M Views','240K Likes','4 Accounts'],bgGrad:'from-macaron-pink-light via-macaron-peach-light to-macaron-mint-light'},
+      {icon:'🌾',title:"Zhen'an Unsold Agricultural Products Initiative",subtitle:'Team Leader · University 1st Prize · 2023.09 – 2024.07',colorAccent:'text-macaron-lavender-dark',desc:[
+        'Visited <span class="text-macaron-lavender-dark font-semibold">50 farming households</span>; identified pain points in unsold konjac',
+        'Established <span class="text-macaron-lavender-dark font-semibold">youthful Guochao brand identity</span>, addressing rural branding aesthetics gaps',
+        'Completed <span class="text-macaron-lavender-dark font-semibold">30+ page project deck in 4 days</span>, referencing Holiland visual logic',
+        'Built omnichannel: livestreaming + offline stores + campus events; farmer-campus sales rep channel'
+      ],techs:['Market Research','Brand Positioning','IMC','Packaging Design','Channel Strategy'],stats:['Univ. 1st Prize','50 Households','30+ pg Deck'],bgGrad:'from-macaron-lavender-light via-macaron-yellow-light to-macaron-blue-light'}
+    ],
+    skills:[
+      {icon:'🌐',name:'English',desc:'TOEFL 100 · Overseas study · Working proficiency',level:90,bar:'#F4A7B9'},
+      {icon:'💻',name:'Office',desc:'Word / Excel / PPT proficient',level:88,bar:'#A8E6CF'},
+      {icon:'📊',name:'Tableau',desc:'Data viz & dashboard building',level:78,bar:'#C3B1E1'},
+      {icon:'✂️',name:'Canva / CapCut',desc:'Design · Video editing · Effects',level:88,bar:'#FFD1B8'},
+      {icon:'🗄️',name:'SQL',desc:'Basic queries & data analysis',level:60,bar:'#A8D8EA'},
+      {icon:'📈',name:'Google Ads',desc:'Search ad campaigns & optimization',level:68,bar:'#F5D998'},
+      {icon:'🤖',name:'Vibecoding',desc:'AI-assisted content & interactive pages',level:72,bar:'#F4A7B9'},
+      {icon:'🎯',name:'Brand Strategy',desc:'Competitor analysis · Positioning · IMC',level:82,bar:'#A8E6CF'},
+    ]
+  }
+};
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
+let currentLang = 'zh';
 
-    document.querySelectorAll('.about-card, .qr-card, .contact-info-card, .skill-tag, .timeline-item')
-        .forEach((el, i) => {
-            el.style.opacity = '0';
-            el.style.setProperty('--i', i);
-            observer.observe(el);
-        });
+function setLang(lang) {
+  currentLang = lang;
+  const data = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (data[key] !== undefined) el.innerHTML = data[key];
+  });
+  // Lang toggle active state
+  document.querySelectorAll('.lang-opt').forEach(opt => {
+    if (opt.dataset.lang === lang) { opt.className = 'px-3 py-1.5 rounded-full transition-all lang-opt active bg-[#E83A5E] text-white'; }
+    else { opt.className = 'px-3 py-1.5 rounded-full transition-all lang-opt text-rosewine-500'; }
+  });
+  renderTimeline(); renderProjects(); renderSkills(); renderPortfolio(); observeReveals();
+}
+document.getElementById('langToggle').addEventListener('click', () => setLang(currentLang === 'zh' ? 'en' : 'zh'));
 
-    // Add staggered delays for skill tags
-    document.querySelectorAll('.skill-tag').forEach((el, i) => {
-        el.style.animationDelay = `${i * 0.04}s`;
+// ==================== TIMELINE ====================
+function renderTimeline() {
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = i18n[currentLang].experience.map((item,i) => `
+    <div class="relative pb-6 last:pb-0 reveal" style="transition-delay:${i*0.1}s">
+      <div class="absolute left-0 top-1 w-2.5 h-2.5 rounded-full bg-white border-2 shadow z-10 transition-transform duration-300 hover:scale-150" style="border-color:${item.color}; box-shadow:0 0 0 5px ${item.glow}"></div>
+      <div class="ml-0 bg-white rounded-xl border border-rosewine-200/40 shadow-sm shadow-rosewine-200/10 p-5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+        <span class="inline-block text-[10px] font-bold tracking-wider text-white px-3 py-1 rounded-full mb-2" style="background:${item.color}">${item.date}</span>
+        <h3 class="font-bold text-rosewine-800 text-sm">${item.title}</h3>
+        <p class="text-[11px] text-rosewine-400 font-medium mt-0.5 mb-2.5">${item.org}</p>
+        <ul class="space-y-1.5">${item.desc.map(d => `<li class="text-xs text-rosewine-600 leading-relaxed flex gap-1.5"><span class="text-[9px] mt-0.5 shrink-0" style="color:${item.color}">✿</span><span>${d}</span></li>`).join('')}</ul>
+      </div>
+    </div>
+  `).join('');
+  // Line
+  const line = document.createElement('div');
+  line.className = 'absolute left-[4px] top-2 bottom-2 w-[2px] rounded-full';
+  line.style.background = 'repeating-linear-gradient(to bottom, #F4A7B9 0, #F4A7B9 6px, transparent 6px, transparent 10px, #A8E6CF 10px, #A8E6CF 16px, transparent 16px, transparent 20px, #C3B1E1 20px, #C3B1E1 26px, transparent 26px, transparent 30px)';
+  tl.style.position = 'relative';
+  const oldLine = tl.querySelector('div:not(.reveal):not(.relative)');
+  if (!tl.querySelector('[style*="repeating-linear-gradient"]')) tl.prepend(line);
+}
+
+// ==================== PROJECTS ====================
+function renderProjects() {
+  document.getElementById('projectsGrid').innerHTML = i18n[currentLang].projects.map((p,i) => `
+    <div class="bg-white rounded-2xl border border-rosewine-200/40 shadow-sm overflow-hidden hover:shadow-md hover:-translate-y-1 transition-all duration-300 group reveal" style="transition-delay:${i*0.1}s">
+      <div class="h-24 flex items-center justify-center text-4xl bg-gradient-to-br ${p.bgGrad} relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-white/50 to-transparent"></div>
+        <span class="relative z-10 group-hover:scale-110 transition-transform duration-500">${p.icon}</span>
+      </div>
+      <div class="p-4">
+        <h3 class="font-bold text-rosewine-800 text-sm leading-tight">${p.title}</h3>
+        <p class="text-[10px] text-rosewine-400 mt-1 mb-3">${p.subtitle}</p>
+        <ul class="space-y-1.5">${p.desc.map(d => `<li class="text-xs text-rosewine-600 leading-relaxed flex gap-1.5"><span class="text-[9px] mt-0.5 shrink-0 ${p.colorAccent}">✿</span><span>${d}</span></li>`).join('')}</ul>
+        <div class="flex flex-wrap gap-1.5 mt-3">${p.stats.map(s => `<span class="text-[10px] font-semibold text-macaron-blue-dark bg-macaron-blue-light/60 px-2 py-0.5 rounded-full">✦ ${s}</span>`).join('')}</div>
+        <div class="flex flex-wrap gap-1.5 mt-2">${p.techs.map(t => `<span class="text-[10px] font-semibold px-2.5 py-1 rounded-full border border-rosewine-200/40 bg-white text-rosewine-500">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== SKILLS ====================
+function renderSkills() {
+  document.getElementById('skillsGrid').innerHTML = i18n[currentLang].skills.map((s,i) => `
+    <div class="bg-white rounded-xl border border-rosewine-200/40 shadow-sm p-4 text-center hover:shadow-md hover:-translate-y-1 transition-all duration-300 reveal" style="transition-delay:${i*0.06}s">
+      <div class="text-2xl mb-1.5">${s.icon}</div>
+      <div class="font-bold text-sm text-rosewine-800">${s.name}</div>
+      <div class="text-[10px] text-rosewine-400 mt-0.5 mb-2.5">${s.desc}</div>
+      <div class="h-1.5 bg-rosewine-100 rounded-full overflow-hidden">
+        <div class="h-full rounded-full transition-all duration-1000 ease-out" style="width:0;background:${s.bar}" data-level="${s.level}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ==================== PORTFOLIO ====================
+const pillHex = ['#E0889E','#7ECBA1','#A894D8','#F0B898','#7EB8D0'];
+const portColors = [
+  'from-macaron-pink/70 via-macaron-pink/50 to-macaron-peach/60',
+  'from-macaron-mint/70 via-macaron-mint/50 to-macaron-blue/60',
+  'from-macaron-lavender/70 via-macaron-lavender/50 to-macaron-pink/60',
+  'from-macaron-peach/70 via-macaron-peach/50 to-macaron-yellow/60',
+  'from-macaron-blue/70 via-macaron-blue/50 to-macaron-lavender/60',
+];
+
+function renderPortfolio() {
+  const data = i18n[currentLang].portfolio;
+  if (!data) return;
+
+  document.getElementById('portfolioIcons').innerHTML = data.map((p,i) => `
+    <div class="reveal relative group" style="transition-delay:${i*0.08}s">
+      <!-- 9:16 Preview Popover -->
+      <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 w-[170px] sm:w-[190px] z-20
+        opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none">
+        <div class="bg-white rounded-2xl border border-rosewine-200/40 shadow-2xl overflow-hidden">
+          <div class="aspect-[9/16] overflow-hidden">
+            <img src="${p.thumb}" alt="${p.title}" class="w-full h-full object-cover">
+          </div>
+          <div class="p-2.5 text-center bg-white">
+            <p class="text-[10px] font-semibold text-rosewine-400 tracking-wider uppercase">${p.cat}</p>
+            <p class="font-bold text-xs text-rosewine-800">${p.title}</p>
+          </div>
+        </div>
+        <div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-white border-r border-b border-rosewine-200/40 rotate-45"></div>
+      </div>
+
+      <!-- Blurred Square Card -->
+      <a href="${p.url||'#'}" target="_blank" rel="noopener"
+        class="block w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-400 relative">
+        <div class="absolute inset-0">
+          <img src="${p.thumb}" alt="" class="w-full h-full object-cover scale-110 blur-[12px] group-hover:blur-[6px] transition-all duration-500">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-br ${portColors[i%portColors.length]}"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-3 z-10">
+          <span class="text-rosewine-800 text-lg sm:text-xl font-extrabold tracking-wider drop-shadow-[0_1px_2px_rgba(255,255,255,0.3)]">${p.title}</span>
+          <span class="inline-block bg-white text-[10px] font-bold tracking-[2px] mt-2 px-3.5 py-1.5 rounded-full shadow-md" style="color:${pillHex[i%pillHex.length]}">${p.cat}</span>
+          <span class="text-rosewine-800 text-[10px] mt-2 max-w-[85%] leading-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.3)]">${p.desc}</span>
+        </div>
+      </a>
+    </div>
+  `).join('');
+}
+
+// ==================== REVEAL ====================
+function observeReveals() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const bar = entry.target.querySelector('[data-level]');
+        if (bar) setTimeout(() => { bar.style.width = bar.dataset.level + '%'; }, 200);
+      }
     });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
 
-    // Add staggered delays for timeline items
-    document.querySelectorAll('.timeline-item').forEach((el, i) => {
-        el.style.animationDelay = `${i * 0.15}s`;
-    });
+// ==================== PETALS ====================
+function initPetals() {
+  const c = document.getElementById('petals');
+  const chars = ['🌸','💮','🌷','🌼','✿','🌺','🍃','🌿'];
+  for (let i=0;i<14;i++) {
+    const p = document.createElement('span');
+    p.className = 'absolute animate-petal';
+    p.textContent = chars[Math.floor(Math.random()*chars.length)];
+    p.style.cssText = `left:${Math.random()*100}%;font-size:${Math.random()*14+10}px;animation-duration:${Math.random()*12+14}s;animation-delay:${Math.random()*12}s;`;
+    c.appendChild(p);
+  }
+}
 
-    // Add staggered delays for about cards
-    document.querySelectorAll('.about-card').forEach((el, i) => {
-        el.style.animationDelay = `${i * 0.12}s`;
+// ==================== NAVBAR ====================
+function initNavbar() {
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('shadow-md', window.scrollY > 30);
+    nav.classList.toggle('bg-rosewine-50/95', window.scrollY > 30);
+  });
+  // Active link
+  const sections = document.querySelectorAll('section');
+  const links = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.getAttribute('id'); });
+    links.forEach(a => a.classList.toggle('text-rosewine-800', a.getAttribute('href') === '#' + cur));
+  });
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.style.display = menuOpen ? 'flex' : 'none';
+    const spans = hamburger.querySelectorAll('span');
+    if (menuOpen) {
+      spans[0].style.transform = 'rotate(45deg) translate(4px,4px)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'rotate(-45deg) translate(4px,-4px)';
+    } else {
+      spans[0].style.transform = spans[1].style.opacity = spans[2].style.transform = '';
+    }
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuOpen = false; mobileMenu.style.display = 'none';
+      const spans = hamburger.querySelectorAll('span');
+      spans[0].style.transform = spans[1].style.opacity = spans[2].style.transform = '';
     });
+  });
+}
+
+// ==================== TEAR PAPER ====================
+function initTearPaper() {
+  const btn = document.getElementById('tearBtn');
+  const top = document.getElementById('tearTop');
+  const bottom = document.getElementById('tearBottom');
+  const overlay = document.getElementById('tearOverlay');
+  let torn = false;
+
+  btn.addEventListener('click', () => {
+    if (torn) return; torn = true;
+    btn.style.opacity = '0'; btn.style.transform = 'translate(-50%,-50%) scale(0.4)';
+    top.style.transform = 'translateY(-105%)';
+    bottom.style.transform = 'translateY(105%)';
+    setTimeout(() => { overlay.style.display = 'none'; }, 900);
+  });
+}
+
+// ==================== INIT ====================
+function init() { setLang('zh'); initPetals(); initNavbar(); initTearPaper(); renderPortfolio(); observeReveals(); }
+init();
 </script>
-
 </body>
 </html>
