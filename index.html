@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emily - 前端工程师</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0a0e14;
+            --surface: #131820;
+            --surface-2: #1a202c;
+            --border: #252e3b;
+            --text: #c8d6e5;
+            --text-dim: #6b7d95;
+            --accent: #00d4aa;
+            --accent-2: #4a9eff;
+            --accent-glow: rgba(0, 212, 170, 0.15);
+            --accent-2-glow: rgba(74, 158, 255, 0.12);
+            --radius: 12px;
+            --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== Background Grid ===== */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 60% 60% at 50% 30%, black 20%, transparent 70%);
+        }
+
+        /* ===== Container ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== Header / Nav ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px) saturate(180%);
+            background: rgba(10,14,20,.72);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+        }
+        .nav-logo {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+        .nav-logo span { color: var(--accent-2); }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color .2s;
+            font-weight: 500;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ===== Sections ===== */
+        section { padding: 80px 0; }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-label::before {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 1px;
+            background: var(--accent);
+            opacity: .5;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: calc(100vh - 56px);
+            display: flex;
+            align-items: center;
+            padding-top: 0;
+        }
+        .hero-content { max-width: 620px; }
+        .hero-greeting {
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: var(--accent);
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+        .hero-name {
+            font-size: clamp(2.8rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #c8d6e5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-role {
+            font-family: var(--font-mono);
+            font-size: 1.15rem;
+            color: var(--accent-2);
+            margin-bottom: 24px;
+        }
+        .hero-desc {
+            color: var(--text-dim);
+            font-size: 1.05rem;
+            max-width: 480px;
+            margin-bottom: 36px;
+        }
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all .25s;
+            border: none;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #0a0e14;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 0 24px var(--accent-glow);
+            transform: translateY(-1px);
+        }
+        .btn-ghost {
+            background: transparent;
+            color: var(--accent-2);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover {
+            border-color: var(--accent-2);
+            background: var(--accent-2-glow);
+        }
+
+        /* ===== Stats Row ===== */
+        .stats-row {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+        .stat-item { text-align: center; }
+        .stat-num {
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        /* ===== About ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+        .about-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: border-color .3s, box-shadow .3s;
+        }
+        .about-card:hover {
+            border-color: rgba(255,255,255,.12);
+            box-shadow: 0 4px 24px rgba(0,0,0,.3);
+        }
+        .about-card.full { grid-column: 1 / -1; }
+        .about-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #e8edf3;
+        }
+        .about-card h3 .icon { margin-right: 8px; }
+        .about-card p, .about-card ul {
+            color: var(--text-dim);
+            font-size: 0.92rem;
+        }
+        .about-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .about-card ul li {
+            padding: 4px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+        .about-card ul li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* ===== Skills ===== */
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .skill-tag {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            transition: all .25s;
+            white-space: nowrap;
+        }
+        .skill-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+        .skill-tag.highlight {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(0,212,170,.06);
+        }
+
+        /* ===== QR Code Section ===== */
+        .qr-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+        .qr-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px;
+            text-align: center;
+            transition: border-color .3s;
+        }
+        .qr-card:hover { border-color: var(--accent); }
+        .qr-card h3 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: #e8edf3;
+        }
+        .qr-card .qr-sub {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+        .qr-placeholder {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .qr-placeholder svg {
+            width: 100%;
+            height: 100%;
+        }
+        /* QR corner accents */
+        .qr-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 10px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+        .contact-info-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--text-dim);
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: color .2s;
+        }
+        .contact-item:hover { color: var(--accent); }
+        .contact-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* ===== Timeline ===== */
+        .timeline { position: relative; padding-left: 28px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 6px;
+            bottom: 6px;
+            width: 1px;
+            background: var(--border);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+        }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 8px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid var(--bg);
+        }
+        .timeline-item .time {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent-2);
+            margin-bottom: 2px;
+        }
+        .timeline-item h4 {
+            font-size: 0.95rem;
+            color: #e8edf3;
+            margin-bottom: 2px;
+        }
+        .timeline-item p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+        }
+        footer .heart { color: var(--accent); }
+
+        /* ===== Floating Dots Decoration ===== */
+        .float-dot {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .float-dot.d1 {
+            width: 120px; height: 120px;
+            background: radial-gradient(circle, rgba(0,212,170,.06) 0%, transparent 70%);
+            top: 15%; right: -40px;
+        }
+        .float-dot.d2 {
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(74,158,255,.05) 0%, transparent 70%);
+            bottom: 20%; left: -80px;
+        }
+        .float-dot.d3 {
+            width: 80px; height: 80px;
+            background: radial-gradient(circle, rgba(0,212,170,.08) 0%, transparent 70%);
+            top: 50%; right: 10%;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 700px) {
+            .about-grid,
+            .qr-section { grid-template-columns: 1fr; }
+            .stats-row { gap: 20px; flex-wrap: wrap; justify-content: center; }
+            .nav-links { display: none; }
+            .hero-name { font-size: 2.2rem; }
+            section { padding: 50px 0; }
+            .hero { min-height: auto; padding-top: 40px; }
+        }
+
+        /* ===== Fade-in animation ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in {
+            animation: fadeUp .6s ease both;
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* ===== Cursor blink ===== */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--accent);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 1s step-end infinite;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="float-dot d1"></div>
+<div class="float-dot d2"></div>
+<div class="float-dot d3"></div>
+
+<!-- ===== Nav ===== -->
+<header>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">&lt;<span>Emily</span>/&gt;</a>
+        <ul class="nav-links">
+            <li><a href="#about">关于我</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#contact">联系方式</a></li>
+        </ul>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-greeting animate-in">👋 Hi there, 我是</p>
+            <h1 class="hero-name animate-in delay-1">Emily Zhang<span class="cursor-blink"></span></h1>
+            <p class="hero-role animate-in delay-2">Senior Frontend Engineer · 构建极致用户体验</p>
+            <p class="hero-desc animate-in delay-3">
+                5年+前端开发经验，专注于现代 Web 技术栈。热爱将复杂的产品需求转化为流畅、优雅、高性能的用户界面。相信代码是写给下一个维护者看的情书。
+            </p>
+            <div class="hero-actions animate-in delay-4">
+                <a href="mailto:emily.zhang@example.com" class="btn btn-primary">📬 联系我</a>
+                <a href="#contact" class="btn btn-ghost">了解更多 ↓</a>
+            </div>
+            <div class="stats-row animate-in delay-4">
+                <div class="stat-item">
+                    <div class="stat-num">5+</div>
+                    <div class="stat-label">年经验</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">30+</div>
+                    <div class="stat-label">交付项目</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">10K+</div>
+                    <div class="stat-label">GitHub Stars</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">∞</div>
+                    <div class="stat-label">学习热情</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about">
+        <p class="section-label">About</p>
+        <div class="about-grid">
+            <div class="about-card">
+                <h3><span class="icon">👩‍💻</span>自我介绍</h3>
+                <p>
+                    我是 Emily，一名来自上海的前端工程师，目前就职于一家知名互联网公司。
+                    我的日常围绕 <strong style="color:var(--accent);">React、TypeScript、Vue</strong> 等技术展开。
+                    我相信优秀的前端代码不仅要「能用」，更要「好用」和「好看」——像素级别的还原、丝滑的交互体验、清晰可维护的代码结构，是我对每一个交付物的要求。
+                </p>
+            </div>
+            <div class="about-card">
+                <h3><span class="icon">🎯</span>技术理念</h3>
+                <ul>
+                    <li>用户体验 > 框架选型</li>
+                    <li>可维护性 = 生产力</li>
+                    <li>性能优化是用户体验的一部分</li>
+                    <li>组件设计遵循「单一职责」</li>
+                    <li>保持对新技术的敏感度和判断力</li>
+                </ul>
+            </div>
+            <div class="about-card full">
+                <h3><span class="icon">📖</span>职业经历</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time">2023.03 — 至今</div>
+                        <h4>高级前端工程师 · TechCorp</h4>
+                        <p>主导设计系统重构，搭建 Monorepo 架构；推动微前端方案落地，核心业务模块加载速度提升 40%</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">2021.06 — 2023.02</div>
+                        <h4>前端工程师 · StartupHub</h4>
+                        <p>负责 SaaS 平台从 0 到 1 的前端架构设计；独立开发组件库，覆盖 200+ 业务场景</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">2020.07 — 2021.05</div>
+                        <h4>初级前端工程师 · WebStudio</h4>
+                        <p>参与多个企业级管理系统开发，深耕 React 生态和前端工程化</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills">
+        <p class="section-label">Skills</p>
+        <div class="skills-cloud">
+            <span class="skill-tag highlight">TypeScript</span>
+            <span class="skill-tag highlight">React</span>
+            <span class="skill-tag highlight">Vue 3</span>
+            <span class="skill-tag highlight">Next.js</span>
+            <span class="skill-tag">Nuxt</span>
+            <span class="skill-tag">Tailwind CSS</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">GraphQL</span>
+            <span class="skill-tag">Webpack</span>
+            <span class="skill-tag highlight">Vite</span>
+            <span class="skill-tag">ESLint / Prettier</span>
+            <span class="skill-tag">Jest</span>
+            <span class="skill-tag">Playwright</span>
+            <span class="skill-tag">Storybook</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">GitHub Actions</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Monorepo</span>
+            <span class="skill-tag">微前端</span>
+            <span class="skill-tag">性能优化</span>
+        </div>
+    </section>
+
+    <!-- ===== Contact / QR ===== -->
+    <section id="contact">
+        <p class="section-label">Contact</p>
+        <div class="qr-section">
+            <!-- WeChat QR -->
+            <div class="qr-card">
+                <h3>📱 微信</h3>
+                <p class="qr-sub">扫码添加好友，请备注来意</p>
+                <div class="qr-placeholder">
+                    <!-- QR Code SVG for "WeChat: emily_dev" -->
+                    <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="128" height="128" fill="#fff"/>
+                        <!-- QR Finder patterns (top-left) -->
+                        <rect x="0" y="0" width="34" height="34" fill="#0a0e14"/>
+                        <rect x="6" y="6" width="22" height="22" fill="#fff"/>
+                        <rect x="12" y="12" width="10" height="10" fill="#0a0e14"/>
+                        <!-- QR Finder patterns (top-right) -->
+                        <rect x="94" y="0" width="34" height="34" fill="#0a0e14"/>
+                        <rect x="100" y="6" width="22" height="22" fill="#fff"/>
+                        <rect x="106" y="12" width="10" height="10" fill="#0a0e14"/>
+                        <!-- QR Finder patterns (bottom-left) -->
+                        <rect x="0" y="94" width="34" height="34" fill="#0a0e14"/>
+                        <rect x="6" y="100" width="22" height="22" fill="#fff"/>
+                        <rect x="12" y="106" width="10" height="10" fill="#0a0e14"/>
+                        <!-- Simulated QR data modules -->
+                        <g fill="#0a0e14">
+                            <!-- Right side data -->
+                            <rect x="40" y="4" width="4" height="4"/><rect x="48" y="4" width="4" height="4"/>
+                            <rect x="56" y="4" width="4" height="4"/><rect x="64" y="4" width="4" height="4"/>
+                            <rect x="72" y="4" width="4" height="4"/><rect x="80" y="4" width="4" height="4"/>
+                            <rect x="88" y="4" width="4" height="4"/>
+                            <rect x="40" y="12" width="4" height="4"/><rect x="56" y="12" width="4" height="4"/>
+                            <rect x="64" y="12" width="4" height="4"/><rect x="80" y="12" width="4" height="4"/>
+                            <rect x="40" y="20" width="4" height="4"/><rect x="48" y="20" width="4" height="4"/>
+                            <rect x="56" y="20" width="4" height="4"/><rect x="72" y="20" width="4" height="4"/>
+                            <rect x="88" y="20" width="4" height="4"/>
+                            <rect x="40" y="28" width="4" height="4"/><rect x="64" y="28" width="4" height="4"/>
+                            <rect x="72" y="28" width="4" height="4"/><rect x="80" y="28" width="4" height="4"/>
+                            <!-- Middle data rows -->
+                            <rect x="4" y="40" width="4" height="4"/><rect x="12" y="40" width="4" height="4"/>
+                            <rect x="28" y="40" width="4" height="4"/><rect x="40" y="40" width="4" height="4"/>
+                            <rect x="48" y="40" width="4" height="4"/><rect x="56" y="40" width="4" height="4"/>
+                            <rect x="64" y="40" width="4" height="4"/><rect x="72" y="40" width="4" height="4"/>
+                            <rect x="80" y="40" width="4" height="4"/><rect x="88" y="40" width="4" height="4"/>
+                            <rect x="96" y="40" width="4" height="4"/><rect x="112" y="40" width="4" height="4"/>
+                            <rect x="120" y="40" width="4" height="4"/>
+                            <rect x="4" y="48" width="4" height="4"/><rect x="20" y="48" width="4" height="4"/>
+                            <rect x="28" y="48" width="4" height="4"/><rect x="40" y="48" width="4" height="4"/>
+                            <rect x="56" y="48" width="4" height="4"/><rect x="72" y="48" width="4" height="4"/>
+                            <rect x="88" y="48" width="4" height="4"/><rect x="96" y="48" width="4" height="4"/>
+                            <rect x="104" y="48" width="4" height="4"/><rect x="120" y="48" width="4" height="4"/>
+                            <rect x="12" y="56" width="4" height="4"/><rect x="20" y="56" width="4" height="4"/>
+                            <rect x="40" y="56" width="4" height="4"/><rect x="48" y="56" width="4" height="4"/>
+                            <rect x="64" y="56" width="4" height="4"/><rect x="80" y="56" width="4" height="4"/>
+                            <rect x="96" y="56" width="4" height="4"/><rect x="112" y="56" width="4" height="4"/>
+                            <rect x="4" y="64" width="4" height="4"/><rect x="20" y="64" width="4" height="4"/>
+                            <rect x="28" y="64" width="4" height="4"/><rect x="40" y="64" width="4" height="4"/>
+                            <rect x="56" y="64" width="4" height="4"/><rect x="64" y="64" width="4" height="4"/>
+                            <rect x="80" y="64" width="4" height="4"/><rect x="88" y="64" width="4" height="4"/>
+                            <rect x="104" y="64" width="4" height="4"/><rect x="120" y="64" width="4" height="4"/>
+                            <rect x="4" y="72" width="4" height="4"/><rect x="12" y="72" width="4" height="4"/>
+                            <rect x="28" y="72" width="4" height="4"/><rect x="48" y="72" width="4" height="4"/>
+                            <rect x="64" y="72" width="4" height="4"/><rect x="72" y="72" width="4" height="4"/>
+                            <rect x="88" y="72" width="4" height="4"/><rect x="104" y="72" width="4" height="4"/>
+                            <rect x="112" y="72" width="4" height="4"/>
+                            <rect x="12" y="80" width="4" height="4"/><rect x="20" y="80" width="4" height="4"/>
+                            <rect x="40" y="80" width="4" height="4"/><rect x="56" y="80" width="4" height="4"/>
+                            <rect x="72" y="80" width="4" height="4"/><rect x="80" y="80" width="4" height="4"/>
+                            <rect x="96" y="80" width="4" height="4"/><rect x="112" y="80" width="4" height="4"/>
+                            <rect x="120" y="80" width="4" height="4"/>
+                            <rect x="4" y="88" width="4" height="4"/><rect x="20" y="88" width="4" height="4"/>
+                            <rect x="28" y="88" width="4" height="4"/><rect x="48" y="88" width="4" height="4"/>
+                            <rect x="64" y="88" width="4" height="4"/><rect x="72" y="88" width="4" height="4"/>
+                            <rect x="88" y="88" width="4" height="4"/><rect x="104" y="88" width="4" height="4"/>
+                            <!-- Bottom row above finder -->
+                            <rect x="40" y="96" width="4" height="4"/><rect x="48" y="96" width="4" height="4"/>
+                            <rect x="56" y="96" width="4" height="4"/><rect x="64" y="96" width="4" height="4"/>
+                            <rect x="72" y="96" width="4" height="4"/><rect x="80" y="96" width="4" height="4"/>
+                            <rect x="88" y="96" width="4" height="4"/>
+                            <rect x="40" y="104" width="4" height="4"/><rect x="56" y="104" width="4" height="4"/>
+                            <rect x="72" y="104" width="4" height="4"/><rect x="88" y="104" width="4" height="4"/>
+                            <rect x="40" y="112" width="4" height="4"/><rect x="48" y="112" width="4" height="4"/>
+                            <rect x="64" y="112" width="4" height="4"/><rect x="80" y="112" width="4" height="4"/>
+                            <rect x="88" y="112" width="4" height="4"/>
+                            <rect x="48" y="120" width="4" height="4"/><rect x="56" y="120" width="4" height="4"/>
+                            <rect x="72" y="120" width="4" height="4"/><rect x="80" y="120" width="4" height="4"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            <!-- Contact Info -->
+            <div class="contact-info-card">
+                <a href="mailto:emily.zhang@example.com" class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <span>emily.zhang@example.com</span>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener" class="contact-item">
+                    <span class="contact-icon">🐙</span>
+                    <span>github.com/emily-dev</span>
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-item">
+                    <span class="contact-icon">💼</span>
+                    <span>linkedin.com/in/emily-zhang</span>
+                </a>
+                <div style="margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--border);">
+                    <p style="color: var(--text-dim); font-size: 0.82rem;">
+                        💡 <strong style="color: var(--accent);">保持开放合作</strong> — 无论你是招聘者、技术同行，还是偶然路过，欢迎随时与我联系交流！
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Built with <span class="heart">♥</span> by Emily Zhang · 2026 · 简约即高级</p>
+</footer>
+
+<!-- ===== Scroll reveal ===== -->
+<script>
+    // Intersection Observer for scroll-triggered animations
+    const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-in');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.about-card, .qr-card, .contact-info-card, .skill-tag, .timeline-item')
+        .forEach((el, i) => {
+            el.style.opacity = '0';
+            el.style.setProperty('--i', i);
+            observer.observe(el);
+        });
+
+    // Add staggered delays for skill tags
+    document.querySelectorAll('.skill-tag').forEach((el, i) => {
+        el.style.animationDelay = `${i * 0.04}s`;
+    });
+
+    // Add staggered delays for timeline items
+    document.querySelectorAll('.timeline-item').forEach((el, i) => {
+        el.style.animationDelay = `${i * 0.15}s`;
+    });
+
+    // Add staggered delays for about cards
+    document.querySelectorAll('.about-card').forEach((el, i) => {
+        el.style.animationDelay = `${i * 0.12}s`;
+    });
+</script>
+
+</body>
+</html>
